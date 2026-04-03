@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-50: #E8EDF2;
+  --color-navy-100: #C5D0DC;
+  --color-navy-200: #9EB1C5;
+  --color-navy-300: #7791AD;
+  --color-navy-400: #59799B;
+  --color-navy-500: #3B6189;
+  --color-navy-600: #2D4A6A;
+  --color-navy-700: #1F344C;
+  --color-navy-800: #152738;
+  --color-navy-900: #0D1B2A;
+  --color-navy-950: #080F18;
+
+  --color-amber-50: #FEF6E7;
+  --color-amber-100: #FDE8BD;
+  --color-amber-200: #FBD793;
+  --color-amber-300: #F9C669;
+  --color-amber-400: #F7B646;
+  --color-amber-500: #F5A623;
+  --color-amber-600: #D48E1A;
+  --color-amber-700: #A36D14;
+  --color-amber-800: #724D0E;
+  --color-amber-900: #412C08;
+
+  --color-slate-DEFAULT: #4A5568;
+  --color-success: #22C55E;
+  --color-offwhite: #F8F9FA;
+
+  --font-display: "Playfair Display", serif;
+  --font-body: "DM Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--color-navy-900);
+    background-color: var(--color-offwhite);
+  }
+
+  ::selection {
+    background-color: var(--color-amber-500);
+    color: var(--color-navy-900);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/*
+ * Animation safety net: ensure content is never stuck invisible.
+ * Framer Motion sets inline opacity via style attr; this rule
+ * overrides any near-zero opacity after 2s so content is always
+ * readable even if JS hydration or IntersectionObserver fails.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes ensure-visible {
+    to { opacity: 1; transform: none; }
+  }
+  [style*="opacity:0"] {
+    animation: ensure-visible 0s 2s forwards;
+  }
+}
